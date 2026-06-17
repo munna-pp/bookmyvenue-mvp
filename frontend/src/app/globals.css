@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+:root { --warm-linen:#F7F3EE; --brick-red:#C8481A; --dark-espresso:#1E120A; --warm-walnut:#5A3E28; }
+body { margin: 0; background: var(--warm-linen); color: var(--dark-espresso); font-family: Arial, Helvetica, sans-serif; }
+.premium-card { background: rgba(255,255,255,.86); border: 1px solid #e8dccd; box-shadow: 0 20px 50px rgba(30,18,10,.08); }
