@@ -1,8 +1,19 @@
-const { Pool } = require("pg");
-require("dotenv").config();
+const mongoose = require("mongoose");
 
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-});
+const connectDB = async () => {
+  const mongoUri = process.env.MONGODB_URI;
 
-module.exports = pool;
+  if (!mongoUri) {
+    throw new Error("MONGODB_URI is required. Add your MongoDB Atlas connection string to .env.");
+  }
+
+  mongoose.set("strictQuery", true);
+  const connection = await mongoose.connect(mongoUri, {
+    autoIndex: process.env.NODE_ENV !== "production",
+  });
+
+  console.log(`MongoDB connected: ${connection.connection.host}`);
+  return connection;
+};
+
+module.exports = connectDB;
